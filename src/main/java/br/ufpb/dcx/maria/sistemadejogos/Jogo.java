@@ -53,7 +53,7 @@ public class Jogo {
         return jogoDisponivel;
     }
 
-    public void setJogoDisponivel(String jogoDisponivel) {
+    public void setJogoDisponivel(String nomeJogo, String jogoDisponivel) {
         this.jogoDisponivel = jogoDisponivel;
     }
 

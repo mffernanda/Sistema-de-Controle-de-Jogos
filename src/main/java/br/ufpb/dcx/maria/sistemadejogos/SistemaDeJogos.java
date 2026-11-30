@@ -1,10 +1,9 @@
 package br.ufpb.dcx.maria.sistemadejogos;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SistemaDeJogos implements SistemaControleDeJogos {
+public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
     private List<Jogo> jogos;
 
     public SistemaDeJogos() {
@@ -13,8 +12,8 @@ public class SistemaDeJogos implements SistemaControleDeJogos {
 
     @Override
     public void cadastrarJogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, String jogoDisponivel) throws JogoJaExisteException {
-        for(Jogo j: jogos){
-            if(j.getCodigoJogo().equals(codigoJogo)){
+        for (Jogo j : jogos) {
+            if (j.getCodigoJogo().equals(codigoJogo)) {
                 throw new JogoJaExisteException("Jogo já existe no sistema!");
             }
         }
@@ -25,37 +24,42 @@ public class SistemaDeJogos implements SistemaControleDeJogos {
         List<Jogo> jogosPorCategoria = new ArrayList<>();
         for (Jogo j : this.jogos) {
             if (j.getCategoriaJogo().equals(categoriaJogo)) {
-                return jogosPorCategoria;
+                jogosPorCategoria.add(j);
             }
         }
+        return jogosPorCategoria;
     }
 
     public List<Jogo> pesquisarJogosPorNome(String nomeJogo) {
         List<Jogo> jogosPorNome = new ArrayList<>();
         for (Jogo j : this.jogos) {
             if (j.getNomeJogo().equals(nomeJogo)) {
-                return jogosPorNome;
+                jogosPorNome.add(j);
             }
         }
+        return jogosPorNome;
     }
 
     public List<Jogo> pesquisarJogosPorPreco(double precoJogo) {
         List<Jogo> jogosPorPreco = new ArrayList<>();
         for (Jogo j : this.jogos) {
-            if (j.getPrecoJogo() == precoJogo){
+            if (j.getPrecoJogo() == precoJogo) {
                 jogosPorPreco.add(j);
             }
         }
         return jogosPorPreco;
     }
 
-    public String pesquisarSeJogoEstaDisponivel(String jogoDisponivel) throws JogoIndisponivelException {
+    public String pesquisarSeJogoEstaDisponivel(String nomeJogo, String jogoDisponivel) throws JogoNaoExisteException {
         for (Jogo j : this.jogos) {
-            if (j.getJogoDisponivel().equalsIgnoreCase("sim")) {
-                return jogoDisponivel;
-            } else
-                throw new JogoIndisponivelException("O jogo não está disponível");
+            if (j.getNomeJogo().equalsIgnoreCase(nomeJogo)) {
+                if ("sim".equalsIgnoreCase(j.getJogoDisponivel())) {
+                    return "O jogo" + j.getNomeJogo() + "está disponível";
+                } else {
+                    return "O jogo" + j.getNomeJogo() + "não está disponível";
+                }
             }
         }
+        throw new JogoNaoExisteException("ERRO: O jogo não existe no sistema!");
     }
 }

@@ -8,6 +8,6 @@ public interface SistemaControleDeJogos {
     public List <Jogo> pesquisarJogosPorCategoria (String categoriaJogo);
     public List <Jogo> pesquisarJogosPorNome (String nomeJogo);
     public List <Jogo> pesquisarJogosPorPreco (double precoJogo);
-    public String pesquisarSeJogoEstaDisponivel (String jogoDisponivel) throws JogoIndisponivelException;
+    public String pesquisarSeJogoEstaDisponivel (String jogoDisponivel) throws JogoNaoExisteException;
 }
 
