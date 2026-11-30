@@ -35,8 +35,8 @@ public class GravadorDeJogos {
                     String nomeJogo = dados[1];
                     double precoJogo = Double.parseDouble(dados[2]);
                     String categoriaJogo = dados[3];
-                    boolean JogoDisponivel = Boolean.parseBoolean(dados[4]);
-                    Jogo jogo = new Jogo(codigoJogo, nomeJogo, precoJogo, categoriaJogo, JogoDisponivel);
+                    String jogoDisponivel = dados[4];
+                    Jogo jogo = new Jogo(codigoJogo, nomeJogo, precoJogo, categoriaJogo, jogoDisponivel);
                     jogos.add(jogo);
                 } else {
                     terminou = true;
@@ -56,7 +56,7 @@ public class GravadorDeJogos {
             escritor = new BufferedWriter(new FileWriter(this.nomeArquivoDeJogos));
             for (Jogo j : jogos) {
                 escritor.write(j.getCodigoJogo() + " - " + j.getNomeJogo() + " - " + j.getPrecoJogo() +
-                        " - " + j.getCategoriaJogo() + " - " + j.isJogoDisponivel(true) + "\n");
+                        " - " + j.getCategoriaJogo() + " - " + j.getJogoDisponivel());
             }
         } finally {
             if (escritor != null) {

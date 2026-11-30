@@ -7,9 +7,9 @@ public class Jogo {
     private String nomeJogo;
     private double precoJogo;
     private String categoriaJogo;
-    private boolean jogoDisponivel;
+    private String jogoDisponivel;
 
-    public Jogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, boolean jogoDisponivel){
+    public Jogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, String jogoDisponivel){
         this.codigoJogo = codigoJogo;
         this.nomeJogo = nomeJogo;
         this.precoJogo = precoJogo;
@@ -49,11 +49,11 @@ public class Jogo {
         this.categoriaJogo = categoriaJogo;
     }
 
-    public boolean isJogoDisponivel(boolean jogoDisponivel) {
+    public String getJogoDisponivel() {
         return jogoDisponivel;
     }
 
-    public void setJogoDisponivel(boolean jogoDisponivel) {
+    public void setJogoDisponivel(String jogoDisponivel) {
         this.jogoDisponivel = jogoDisponivel;
     }
 
@@ -69,7 +69,7 @@ public class Jogo {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Jogo jogo = (Jogo) o;
-        return Double.compare(precoJogo, jogo.precoJogo) == 0 && jogoDisponivel == jogo.jogoDisponivel && Objects.equals(codigoJogo, jogo.codigoJogo) && Objects.equals(nomeJogo, jogo.nomeJogo) && Objects.equals(categoriaJogo, jogo.categoriaJogo);
+        return Double.compare(precoJogo, jogo.precoJogo) == 0 && Objects.equals(codigoJogo, jogo.codigoJogo) && Objects.equals(nomeJogo, jogo.nomeJogo) && Objects.equals(categoriaJogo, jogo.categoriaJogo) && Objects.equals(jogoDisponivel, jogo.jogoDisponivel);
     }
 
     @Override

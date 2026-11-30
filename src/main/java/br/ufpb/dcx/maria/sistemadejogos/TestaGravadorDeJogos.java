@@ -19,9 +19,9 @@ public class TestaGravadorDeJogos {
             e.printStackTrace();
         }
 
-        jogosList.add(new Jogo("J5557", "Resident Evil I", 90.00, "Terror", true));
-        jogosList.add(new Jogo("J5558", "Resident Evil II", 200.00, "Terror", true));
-        jogosList.add(new Jogo("J5559", "Resident Evil III", 300.00, "Terror", true));
+        jogosList.add(new Jogo("J5557", "Resident Evil I", 90.00, "Terror", "disponível"));
+        jogosList.add(new Jogo("J5558", "Resident Evil II", 200.00, "Terror", "disponível"));
+        jogosList.add(new Jogo("J5559", "Resident Evil III", 300.00, "Terror", "disponível"));
 
 
         try {
