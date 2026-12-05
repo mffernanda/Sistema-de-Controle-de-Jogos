@@ -35,7 +35,7 @@ public class GravadorDeJogos {
                     String nomeJogo = dados[1];
                     double precoJogo = Double.parseDouble(dados[2]);
                     String categoriaJogo = dados[3];
-                    String jogoDisponivel = dados[4];
+                    boolean jogoDisponivel = Boolean.parseBoolean(dados[4]);
                     Jogo jogo = new Jogo(codigoJogo, nomeJogo, precoJogo, categoriaJogo, jogoDisponivel);
                     jogos.add(jogo);
                 } else {

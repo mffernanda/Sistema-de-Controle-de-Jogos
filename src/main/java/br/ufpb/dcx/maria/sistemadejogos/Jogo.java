@@ -7,9 +7,9 @@ public class Jogo {
     private String nomeJogo;
     private double precoJogo;
     private String categoriaJogo;
-    private String jogoDisponivel;
+    private boolean jogoDisponivel;
 
-    public Jogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, String jogoDisponivel){
+    public Jogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, boolean jogoDisponivel){
         this.codigoJogo = codigoJogo;
         this.nomeJogo = nomeJogo;
         this.precoJogo = precoJogo;
@@ -49,20 +49,21 @@ public class Jogo {
         this.categoriaJogo = categoriaJogo;
     }
 
-    public String getJogoDisponivel() {
+    public boolean getJogoDisponivel() {
         return jogoDisponivel;
     }
 
-    public void setJogoDisponivel(String nomeJogo, String jogoDisponivel) {
+    public void setJogoDisponivel(String nomeJogo, boolean jogoDisponivel) {
+        this.nomeJogo = nomeJogo;
         this.jogoDisponivel = jogoDisponivel;
     }
 
     @Override
     public String toString() {
-        return  " Código: " + codigoJogo + "Jogo: "+ nomeJogo +
-                " Preço: R$ " + precoJogo +
-                " Categoria: " + categoriaJogo +
-                "Disponível/Indisponível: " + jogoDisponivel;
+        return  " Código: " + codigoJogo + "\nJogo: "+ nomeJogo +
+                "\nPreço: R$ " + precoJogo +
+                "\nCategoria: " + categoriaJogo +
+                "\nDisponível: " + jogoDisponivel;
     }
 
     @Override

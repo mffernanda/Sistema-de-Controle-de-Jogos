@@ -3,7 +3,7 @@ package br.ufpb.dcx.maria.sistemadejogos;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
+public class SistemaDeJogos implements SistemaControleDeJogos  {
     private List<Jogo> jogos;
 
     public SistemaDeJogos() {
@@ -11,7 +11,7 @@ public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
     }
 
     @Override
-    public void cadastrarJogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, String jogoDisponivel) throws JogoJaExisteException {
+    public void cadastrarJogo(String codigoJogo, String nomeJogo, double precoJogo, String categoriaJogo, boolean jogoDisponivel) throws JogoJaExisteException {
         for (Jogo j : jogos) {
             if (j.getCodigoJogo().equals(codigoJogo)) {
                 throw new JogoJaExisteException("Jogo já existe no sistema!");
@@ -20,6 +20,7 @@ public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
         jogos.add(new Jogo(codigoJogo, nomeJogo, precoJogo, categoriaJogo, jogoDisponivel));
     }
 
+    @Override
     public List<Jogo> pesquisarJogosPorCategoria(String categoriaJogo) {
         List<Jogo> jogosPorCategoria = new ArrayList<>();
         for (Jogo j : this.jogos) {
@@ -30,6 +31,7 @@ public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
         return jogosPorCategoria;
     }
 
+    @Override
     public List<Jogo> pesquisarJogosPorNome(String nomeJogo) {
         List<Jogo> jogosPorNome = new ArrayList<>();
         for (Jogo j : this.jogos) {
@@ -40,6 +42,7 @@ public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
         return jogosPorNome;
     }
 
+    @Override
     public List<Jogo> pesquisarJogosPorPreco(double precoJogo) {
         List<Jogo> jogosPorPreco = new ArrayList<>();
         for (Jogo j : this.jogos) {
@@ -50,10 +53,11 @@ public abstract class SistemaDeJogos implements SistemaControleDeJogos  {
         return jogosPorPreco;
     }
 
-    public String pesquisarSeJogoEstaDisponivel(String nomeJogo, String jogoDisponivel) throws JogoNaoExisteException {
+    @Override
+    public String pesquisarSeJogoEstaDisponivel(String nomeJogo) throws JogoNaoExisteException {
         for (Jogo j : this.jogos) {
             if (j.getNomeJogo().equalsIgnoreCase(nomeJogo)) {
-                if ("sim".equalsIgnoreCase(j.getJogoDisponivel())) {
+                if (j.getJogoDisponivel()) {
                     return "O jogo" + j.getNomeJogo() + "está disponível";
                 } else {
                     return "O jogo" + j.getNomeJogo() + "não está disponível";
